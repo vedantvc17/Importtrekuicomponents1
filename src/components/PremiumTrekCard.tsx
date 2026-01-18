@@ -23,7 +23,7 @@ export interface PremiumTrek {
 
 interface PremiumTrekCardProps {
   trek: PremiumTrek;
-  onViewDetails?: () => void;
+  onViewDetails?: (trekId: string) => void;
   onBookNow?: () => void;
   onDownloadItinerary?: () => void;
 }
@@ -32,7 +32,8 @@ export function PremiumTrekCard({ trek, onViewDetails, onBookNow, onDownloadItin
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isHovering, setIsHovering] = useState(false);
   const [showCalendar, setShowCalendar] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<number | null>(null);
+
 
   useEffect(() => {
     if (isHovering && trek.images.length > 1) {
