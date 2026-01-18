@@ -14,9 +14,12 @@ export interface Trek {
 
 interface TrekCardProps {
   trek: Trek;
+  onBookNow?: (trek: Trek) => void;
 }
 
-export function TrekCard({ trek }: TrekCardProps) {
+
+export function TrekCard({ trek, onBookNow }: TrekCardProps) {
+
   const navigate = useNavigate();
 
   return (
@@ -60,7 +63,8 @@ export function TrekCard({ trek }: TrekCardProps) {
           </button>
 
           <button
-             onClick={(e) => {e.stopPropagation();navigate(`/booking/${trek.id}`);}}
+             onClick={(e) => {e.stopPropagation();onBookNow?.(trek);}}
+
             className="w-1/2 rounded-lg bg-[#2d5f3f] px-4 py-3 text-sm font-medium text-white transition-all hover:bg-[#244d33]"
 >
   Book Now

@@ -267,8 +267,18 @@ const faqs = [
 export default function App() {
   const [showTreksDropdown, setShowTreksDropdown] = useState(false);
   const [showToursDropdown, setShowToursDropdown] = useState(false);
-  const [currentPage, setCurrentPage] = useState<'home' | 'trekDetail' | 'booking'>('home');
-  const [selectedTrek, setSelectedTrek] = useState<any>(null);
+ const [currentPage, setCurrentPage] = useState<
+  'home' | 'trekDetail' | 'booking' | 'tentRental' | 'trekGearRental' | 'villas'
+>('home');
+
+  // ==============================
+// STATE DEFINITIONS (MANDATORY)
+// ==============================
+
+const [selectedTrek, setSelectedTrek] = useState<any>(null);
+const [selectedTent, setSelectedTent] = useState<any>(null);
+const [selectedVilla, setSelectedVilla] = useState<any>(null);
+
   const [bookingData, setBookingData] = useState<BookingData | null>(null);
 
   // Handle trek card clicks
@@ -282,11 +292,20 @@ export default function App() {
       alert('Trek details coming soon!');
     }
   };
+const handleRentCampingGear = () => {
+  setCurrentPage('tentRental');
+  window.scrollTo(0, 0);
+};
 
-  const handleBookNow = () => {
-    setCurrentPage('booking');
-    window.scrollTo(0, 0);
-  };
+const handleRentTrekkingGear = () => {
+  setCurrentPage('trekGearRental');
+  window.scrollTo(0, 0);
+};
+
+const handleViewVillas = () => {
+  setCurrentPage('villas');
+  window.scrollTo(0, 0);
+};
 
   const handleProceedToPayment = (data: BookingData) => {
     setBookingData(data);
@@ -300,12 +319,41 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  // Trek → Booking
+const handleTrekBookNow = (trek: any) => {
+  setSelectedTrek(trek);
+  setSelectedTent(null);
+  setSelectedVilla(null);
+  setCurrentPage('booking');
+  window.scrollTo(0, 0);
+};
+
+// Tent → Booking
+const handleRentNow = (tent: any) => {
+  setSelectedTent(tent);
+  setSelectedTrek(null);
+  setSelectedVilla(null);
+  setCurrentPage('booking');
+  window.scrollTo(0, 0);
+};
+
+// Villa → Booking
+const handleVillaBookNow = (villa: any) => {
+  setSelectedVilla(villa);
+  setSelectedTrek(null);
+  setSelectedTent(null);
+  setCurrentPage('booking');
+  window.scrollTo(0, 0);
+};
+
+
+
   // Show trek detail page
   if (currentPage === 'trekDetail' && selectedTrek) {
     return (
       <TrekDetailPage
         trek={selectedTrek}
-        onBookNow={handleBookNow}
+       onBookNow={() => handleTrekBookNow(selectedTrek)}
         onClose={handleBackToHome}
       />
     );
@@ -740,4 +788,8 @@ export default function App() {
       </footer>
     </div>
   );
+}
+
+function setSelectedVilla(arg0: null) {
+  throw new Error('Function not implemented.');
 }
