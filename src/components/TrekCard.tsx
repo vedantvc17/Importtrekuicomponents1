@@ -60,11 +60,11 @@ export function TrekCard({ trek }: TrekCardProps) {
           </button>
 
           <button
-            onClick={() => navigate(`/booking/${trek.id}`)}
+             onClick={(e) => {e.stopPropagation();navigate(`/booking/${trek.id}`);}}
             className="w-1/2 rounded-lg bg-[#2d5f3f] px-4 py-3 text-sm font-medium text-white transition-all hover:bg-[#244d33]"
-          >
-            Book Now
-          </button>
+>
+  Book Now
+</button>
         </div>
       </div>
     </div>
