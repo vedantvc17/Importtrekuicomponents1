@@ -61,6 +61,7 @@ const premiumTreks: PremiumTrek[] = [
   {
     id: '3',
     name: 'Visapur Fort Trek',
+    slug: 'visapur-fort-trek',
     location: 'Mumbai, Maharashtra',
     difficulty: 'Easy',
     duration: '1 Day',
@@ -78,6 +79,7 @@ const premiumTreks: PremiumTrek[] = [
   {
     id: '4',
     name: 'Lohagad Fort Trek',
+    slug: 'lohagad-fort-trek',
     location: 'Pune, Maharashtra',
     difficulty: 'Easy',
     duration: '1 Day',
@@ -96,6 +98,7 @@ const premiumTreks: PremiumTrek[] = [
   {
     id: '5',
     name: 'Andharban Trek',
+    slug: 'andharban-trek',
     location: 'Pune, Maharashtra',
     difficulty: 'Medium',
     duration: '1 Day',
@@ -114,6 +117,7 @@ const premiumTreks: PremiumTrek[] = [
   {
     id: '6',
     name: 'Kalsubai Trek',
+    slug: 'kalsubai-trek',
     location: 'Mumbai, Maharashtra',
     difficulty: 'Hard',
     duration: '1 Day',
@@ -134,6 +138,7 @@ const premiumTreks: PremiumTrek[] = [
   {
     id: '7',
     name: 'Harishchandragad Trek',
+    slug: 'harishchandragad-trek',
     location: 'Pune, Maharashtra',
     difficulty: 'Hard',
     duration: '2 Days',
@@ -152,6 +157,7 @@ const premiumTreks: PremiumTrek[] = [
   {
     id: '8',
     name: 'Sandhan Valley Trek',
+    slug: 'sandhan-valley-trek',
     location: 'Pune, Maharashtra',
     difficulty: 'Hard',
     duration: '2 Days',
@@ -419,10 +425,20 @@ export default function App() {
 
         {/* Trek Cards Grid */}
         <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {premiumTreks.map((trek) => (
-            <PremiumTrekCard key={trek.id} trek={trek} onViewDetails={handleViewDetails} />
-          ))}
-        </div>
+  {premiumTreks.map((trek) => (
+    <PremiumTrekCard
+      key={trek.id}
+      trek={trek}
+      onViewDetails={handleViewDetails}
+      onBookNow={() => {
+        setSelectedTrek(trek);
+        setCurrentPage('booking');
+        window.scrollTo(0, 0);
+      }}
+    />
+  ))}
+</div>
+
 
         {/* CTA */}
         <div className="mt-8 sm:mt-12 text-center">
