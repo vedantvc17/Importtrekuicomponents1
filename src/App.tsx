@@ -11,7 +11,7 @@ import { TrekCategoriesSection } from './components/TrekCategoriesSection';
 import { ToursDestinationsSection } from './components/ToursDestinationsSection';
 import { TentRentalPage } from './components/TentRentalPage';
 import { RentalBookingPage, RentalBookingData } from './components/RentalBookingPage';
-import { BudgetToursGroupSection } from './components/BudgetToursGroupSection';
+import BudgetToursGroupSection from './components/BudgetToursGroupSection';
 import { allTreksData } from './data/all-treks';
 import { useState } from 'react';
 import VillaBookingPage from './components/VillaPage';
