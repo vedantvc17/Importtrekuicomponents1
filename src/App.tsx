@@ -14,6 +14,7 @@ import { RentalBookingPage, RentalBookingData } from './components/RentalBooking
 import { BudgetToursGroupSection } from './components/BudgetToursGroupSection';
 import { allTreksData } from './data/all-treks';
 import { useState } from 'react';
+import VillaBookingPage from './components/VillaPage';
 
 const premiumTreks: PremiumTrek[] = [
   {
@@ -377,6 +378,17 @@ const handleVillaBookNow = (villa: any) => {
       />
     );
   }
+
+  // Show villas page
+if (currentPage === 'villas') {
+  return (
+    <VillaBookingPage
+      onBookNow={handleVillaBookNow}
+      onBack={handleBackToHome}
+    />
+  );
+}
+
 
   // Show home page
   return (
