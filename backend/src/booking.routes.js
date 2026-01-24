@@ -14,7 +14,6 @@ router.post('/', async (req, res) => {
       bookingType,
       productName,
       travelDate,
-      eventTime,
       leadCustomer,
       participants,
       quantity,
@@ -36,7 +35,6 @@ router.post('/', async (req, res) => {
           booking_type: bookingType,
           product_name: productName,
           travel_date: travelDate,
-          event_time: eventTime,
 
           lead_name: leadCustomer.fullName,
           lead_whatsapp: leadCustomer.whatsappNumber,
@@ -51,6 +49,7 @@ router.post('/', async (req, res) => {
           total_amount: totalAmount,
 
           status: 'PENDING'
+          // transaction_at is auto-filled by DB
         }
       ])
       .select()
