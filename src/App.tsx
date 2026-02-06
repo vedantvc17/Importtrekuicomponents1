@@ -269,7 +269,14 @@ export default function App() {
   const [showTreksDropdown, setShowTreksDropdown] = useState(false);
   const [showToursDropdown, setShowToursDropdown] = useState(false);
  const [currentPage, setCurrentPage] = useState<
-  'home' | 'trekDetail' | 'booking' | 'tentRental' | 'trekGearRental' | 'villas'
+  'home' 
+  | 'trekDetail' 
+  | 'booking' 
+  | 'tentRental' 
+  | 'trekGearRental' 
+  | 'villas'
+  | 'tourCategory'
+  | 'tourBooking'
 >('home');
 
   // ==============================
@@ -277,6 +284,8 @@ export default function App() {
 // ==============================
 
 const [selectedTrek, setSelectedTrek] = useState<any>(null);
+const [selectedTourDestination, setSelectedTourDestination] = useState<any>(null);
+const [selectedTourCategory, setSelectedTourCategory] = useState<any>(null);
 const [selectedTent, setSelectedTent] = useState<any>(null);
 const [selectedVilla, setSelectedVilla] = useState<any>(null);
 
@@ -347,7 +356,24 @@ const handleVillaBookNow = (villa: any) => {
   window.scrollTo(0, 0);
 };
 
+// View Tour Category 
+const handleViewTourCategory = (destinationId: string) => {
+  const category = tourCategories.find(c => c.id === destinationId);
+  if (category) {
+    setSelectedTourCategory(category);
+    setCurrentPage('tourCategory');
+    window.scrollTo(0, 0);
+  } else {
+    alert('Tour details coming soon!');
+  }
+};
 
+// Book Tour 
+const handleTourBookNow = (destinationId: string) => {
+  setSelectedTourDestination(destinationId);
+  setCurrentPage('tourBooking');
+  window.scrollTo(0, 0);
+};
 
   // Show trek detail page
   if (currentPage === 'trekDetail' && selectedTrek) {
@@ -360,7 +386,7 @@ const handleVillaBookNow = (villa: any) => {
     );
   }
 
-  // Show booking page
+  // Show trek booking page
   if (currentPage === 'booking' && selectedTrek) {
     return (
       <BookingPage
@@ -376,6 +402,44 @@ const handleVillaBookNow = (villa: any) => {
         onBack={() => setCurrentPage('trekDetail')}
         onProceedToPayment={handleProceedToPayment}
       />
+    );
+  }
+
+  // ---- TOUR CATEGORY PAGE  ----
+  if (currentPage === 'tourCategory' && selectedTourCategory) {
+    return (
+      <div className="min-h-screen bg-[#fdfaf7] p-6">
+        <button
+          onClick={handleBackToHome}
+          className="mb-4 rounded-lg bg-[#2d5f3f] px-4 py-2 text-white"
+        >
+          ← Back to Home
+        </button>
+
+        <TourCategoryCard
+          category={selectedTourCategory}
+          onExploreTours={() => alert('Show tour list here')}
+          onBookNow={() => handleTourBookNow(selectedTourCategory.id)}
+        />
+      </div>
+    );
+  }
+  
+  // ---- TOUR BOOKING PAGE ----
+  if (currentPage === 'tourBooking') {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#fdfaf7]">
+        <h1 className="text-2xl text-[#2d5f3f] mb-4">Tour Booking Page</h1>
+        <p className="mb-6">
+          Booking for destination: {selectedTourDestination}
+        </p>
+        <button
+          onClick={handleBackToHome}
+          className="rounded-lg bg-[#2d5f3f] px-6 py-3 text-white"
+        >
+          Back to Home
+        </button>
+      </div>
     );
   }
 
@@ -520,6 +584,21 @@ if (currentPage === 'villas') {
               Travel to India's most loved destinations with curated, budget-friendly itineraries.
             </p>
           </div>
+
+          {/* SECTION 2A: Tour Destinations Across India */}
+          <ToursDestinationsSection
+            onExploreTours={(id) => {
+              setSelectedTourDestination(id);
+              setCurrentPage('tourCategory');   // show category page
+              window.scrollTo(0, 0);
+            }}
+            onBookNow={(id) => {
+              setSelectedTourDestination(id);
+              setCurrentPage('tourBooking');    // go to booking page
+              window.scrollTo(0, 0);
+            }}
+          />
+
 
           {/* Tour Category Cards */}
           <div className="grid gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
